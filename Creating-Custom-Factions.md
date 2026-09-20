@@ -8,10 +8,10 @@
 ## Overview
 ### Creation
 Add a lua file to `gamemodes/mapsweepers/gamemode/includes`, and add the following (replacing YOURFACTIONNAME with your name):
-`jcms.factions.YOURFACTIONNAME = {`
-	`name = "YOURFACTIONNAME",`
-	`color = Color(255, 0, 0) -- Set faction colour here (affects portals and spawn-effects)`
-`}`
+jcms.factions.YOURFACTIONNAME = {
+	name = "YOURFACTIONNAME",
+	color = Color(255, 0, 0) -- Set faction colour here (affects portals and spawn-effects)
+}
 
 ### Adding NPCs
 Add a lua file to `gamemodes/mapsweepers/gamemode/npcs/types`. 
@@ -19,17 +19,17 @@ Add a lua file to `gamemodes/mapsweepers/gamemode/npcs/types`.
 From this file, add entries to the jcms.npc_types table using the **NPC Structure** format, making sure the _faction_ field matches the name you gave your action in the previous step. We recommend you name your NPCs in the format factionname_npcname to avoid conflicts with other extensions that might have similar NPC names.
 
 **Example**
-`jcms.npc_types.zombie_husk = {`
-	`portalSpawnWeight = 2,`
-	`faction = "zombie",`
+jcms.npc_types.zombie_husk = {
+	portalSpawnWeight = 2,
+	faction = "zombie",
 
-	`danger = jcms.NPC_DANGER_FODDER,`
-	`cost = 0.225,`
-	`swarmWeight = 1,`
+	danger = jcms.NPC_DANGER_FODDER,
+	cost = 0.225,
+	swarmWeight = 1,
 
-	`class = "npc_zombie",`
-	`bounty = 15,`
-`}`
+	class = "npc_zombie",
+	bounty = 15,
+}
 
 (The real Map Sweepers husk has a little bit of extra logic, this example just has the minimum required for the NPC to function)
 
