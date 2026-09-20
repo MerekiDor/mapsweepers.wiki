@@ -18,8 +18,8 @@ Add a lua file to _gamemodes/mapsweepers/gamemode/npcs/types_.
 
 From this file, add entries to the jcms.npc_types table using the **NPC Structure** format, making sure the _faction_ field matches the name you gave your action in the previous step. We recommend you name your NPCs in the format factionname_npcname to avoid conflicts with other extensions that might have similar NPC names.
 
-**Example**
-`jcms.npc_types.zombie_husk = {
+**Example**`
+jcms.npc_types.zombie_husk = {
 	portalSpawnWeight = 2,
 	faction = "zombie",
 
@@ -29,7 +29,8 @@ From this file, add entries to the jcms.npc_types table using the **NPC Structur
 
 	class = "npc_zombie",
 	bounty = 15,
-}`
+}
+`
 (The real Map Sweepers husk has a little bit of extra logic, this example just has the minimum required for the NPC to function)
 
 **Testing your NPC**
