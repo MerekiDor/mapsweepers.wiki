@@ -36,6 +36,7 @@ From this file, add entries to the jcms.npc_types table using the **NPC Structur
 (The real Map Sweepers husk has a little bit of extra logic, this example just has the minimum required for the NPC to function)
 
 **Testing your NPC**
+
 NPCs can be spawned manually with the command `jcms_debug_spawnnpc <npc name>`. Pass the command the name of the table entry, e.g. `jcms_debug_spawnnpc zombie_husk` and it will spawn an instance of that NPC where you're aiming.
 
 
