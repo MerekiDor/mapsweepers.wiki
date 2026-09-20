@@ -5,6 +5,7 @@
 * NPC Structure **TODO**
 * Prefabs **TODO**
 
+
 ## Overview
 ### Creation
 Add a lua file to `gamemodes/mapsweepers/gamemode/includes`, and add the following (replacing YOURFACTIONNAME with your name):
@@ -13,6 +14,7 @@ Add a lua file to `gamemodes/mapsweepers/gamemode/includes`, and add the followi
 	    name = "YOURFACTIONNAME",
 	    color = Color(255, 0, 0) -- Set faction colour here (affects portals and spawn-effects)
 	}
+
 
 ### Adding NPCs
 Add a lua file to `gamemodes/mapsweepers/gamemode/npcs/types`. 
@@ -40,9 +42,11 @@ From this file, add entries to the jcms.npc_types table using the **NPC Structur
 NPCs can be spawned manually with the command `jcms_debug_spawnnpc <npc name>`. Pass the command the name of the table entry, e.g. `jcms_debug_spawnnpc zombie_husk` and it will spawn an instance of that NPC where you're aiming.
 
 
+
 ### Adding an Icon
 In `materials/jcms/factions` add a png file with the same name you gave your faction (e.g. zombie.png). 
 This png should ideally be 256x256
+
 
 ## Extras
 
