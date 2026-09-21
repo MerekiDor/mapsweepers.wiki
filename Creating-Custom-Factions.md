@@ -1,8 +1,8 @@
 # Creating Custom Factions
 ## Useful Links:
 * [Faction Template (Doom Demons)](https://github.com/MerekiDor/mapsweepers_expansion_doomfaction)
-* Commander Structure **TODO**
 * NPC Structure **TODO**
+* Commander Structure **TODO**
 * Prefabs **TODO**
 
 
