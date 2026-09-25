@@ -131,7 +131,34 @@ Function fields should be defined as follows
 > Disable the glowing portal effect that appears before NPCs spawn
 > Used by most antlion units (as they have custom logic to burrow out of the ground instead of teleporting in)
 
+### `portalScale`
+> How large should the glowing portal effect that appears before an NPC spawns be? Set this higher for larger NPCs (and smaller for smaller ones).
+> Default is 1, antlion guards have 3-4, gunships have 5, reapers have 1.5
+
 ### `episodes` **(Deprecated / No longer used)**
 > Disable the enemy if the convar `jcms_noepisodes` is set to 1. This was made to prevent episodic enemies (zombines / workers) spawning for people who didn't have them mounted (and the convar was so that people could disable it if only their friends lacked the episodes). Episodic content is now packed with hl2 so this is no-longer relevant.
 > Used on zombines / antlion workers
+
+### `swarmLimit`
+> How many of this NPC can spawn in a single wave? 
+> Used for a handful of NPCs that need to avoid being spammed heavily whilst still being common, like spirits. It's a good idea to use this in-tandem with the `check(npc)` field when limiting total counts of an NPC
+
+### `missionSpecific`
+> Make this enemy only spawn on the given mission type, e.g. `missionSpecific = "miningoperations"`
+> Used for mineralguards (the ore-guards in mining ops)
+
+### `noArenaMode`
+> Set to true to prevent this enemy from spawning in the `jcms_firingrange` map.
+> Used for Zombie Creep, City Scanners, MineralGuards, etc
+
+### `arenaModeSoftlocker`
+> Will grant you a free orbital beam in arena mode if it's the last one left and you can't afford one.
+> Used by gunships and helicopters
+
+### `anonymous`
+> Removes this NPC from the director's NPC list/tracking. Can be useful for very weird NPCs that require custom behaviour, and avoiding NPCs counting towards the soft cap, but **you should only use this if you know what you're doing** as it disables a lot of other functionality (e.g. `think(npc)` won't be called for anonymous NPCs) and means this NPC can potentially spawn infinitely.
+
+### `secretNPC`
+> Prevents missions from changing the npc's swarmWeight
+> Used by breen
 
