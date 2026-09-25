@@ -80,9 +80,58 @@ Function fields should be defined as follows
 > Called when the npc fires bullets. Receives a [BulletData](https://wiki.facepunch.com/gmod/Structures/Bullet) structure.  
 > Useful for adding custom effects/tracers to hitscan NPCs. Used for Strafer Gunships' explosive bullets and Enforcer Copter's incendiary bullets
 
-**TODO: timed events**
+### `timedEvent(npc)`
+> Called some time after the NPC is spawned.
+> **You must also define the following two fields in your NPC definition:** `timerMin`, `timerMax`. The timedEvent function will be called with a random delay in-between these two values.
 
 ***
 ## Fields
 
-**TODO:**
+### `portalSpawnWeight`
+> How likely this enemy is (relative to other enemies) to spawn from NPC portals (the metal things with black-holes on them). If left un-defined (or at 0) this enemy will never spawn from NPC portals. This is the only check for that (so you could make bosses spawn from them if you want, though that's obviously usually not a very good idea).
+
+### `isStatic`
+> Set to true to make the NPC spawn directly on the ground (normal NPCs spawn a little bit above it to prevent them from falling through displacements)
+> Used by the zombie spawner / spewer
+
+### `hullSize`
+> Uses the [HULL Enum](https://wiki.facepunch.com/gmod/Enums/HULL) for values. Forces the NPC to spawn on AI nodes with enough free space for the given hull-size (instead of in clusters on the navmesh). Used for DOG, Hunters, and Antlion Guards to prevent them from spawning partially inside walls.
+
+### `airUnit`
+> Not to be confused with `aerial`! (see next field). Prevents units from receiving a bounty bonus when killed mid-air (Which interferes with pricing of floating units)
+> Used by City Scanners, Manhacks, _and notably also Grub Bombs_ as these are technically not counted as on-ground by the game.
+
+### `aerial`
+> Not to be confused with `airUnit`! (see previous field). Makes a unit spawn on airgraph nodes instead of the ground.
+> Used for large air NPCs like gunships and helicopters. 
+
+### `weapon`
+> Not to be confused with `weapons` (see next field). The weapon class-name to give to the NPC on spawning (e.g. `weapon_smg1`). Not used in the vanilla factions (`weapons` is instead). If both `weapon` and `weapons` are present, this takes priority.
+
+### `weapons`
+> Not to be confused with `weapon` (see previous field). A key-value table of valid weapons, and weights for how likely they are to spawn with each. e.g.  
+> `weapons = {
+>		weapon_pistol = 3,
+>		weapon_smg1 = 2
+>	},`  
+> Used in both the combine and rebel factions in vanilla
+
+### `proficiency`
+> How accurate the NPC's shots are. Uses the [WEAPON_PROFICIENCY](https://wiki.facepunch.com/gmod/Enums/WEAPON_PROFICIENCY) enum
+
+### `model`
+> Custom model to set the NPC to after spawning. e.g. `model = "models/odessa.mdl"`. 
+> Used for Odessa, Combine Elites, and combine snipers/suppressors
+
+### `skin`
+> Which model skin to set on spawning.
+> Used for suppressors / snipers to set them to the normal and shotgunner variants of the prison guard
+
+### `suppressSwarmPortalEffect`
+> Disable the glowing portal effect that appears before NPCs spawn
+> Used by most antlion units (as they have custom logic to burrow out of the ground instead of teleporting in)
+
+### `episodes` **(Deprecated / No longer used)**
+> Disable the enemy if the convar `jcms_noepisodes` is set to 1. This was made to prevent episodic enemies (zombines / workers) spawning for people who didn't have them mounted (and the convar was so that people could disable it if only their friends lacked the episodes). Episodic content is now packed with hl2 so this is no-longer relevant.
+> Used on zombines / antlion workers
+
