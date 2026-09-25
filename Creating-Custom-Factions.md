@@ -2,6 +2,7 @@
 ## Useful Links:
 * [Faction Template (Doom Demons)](https://github.com/MerekiDor/mapsweepers_expansion_doomfaction)
 * [NPC Structure](https://github.com/MerekiDor/mapsweepers/wiki/NPC-Structure)
+* NPC Variables / Functions **TODO**
 * Commander Structure **TODO**
 * Prefabs **TODO**
 
