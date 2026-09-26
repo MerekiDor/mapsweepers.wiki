@@ -17,6 +17,10 @@ This page contains a list of variables / functions that can be used **_on NPC en
 > Will be true if this npc spawned from a portal. Useful for npcs with the `suppressSwarmPortalEffect` field set to true, as NPC portals and flashpoints may still create those via portals  
 > Used for antlions to set them as burrowed when spawning in swarms
 
+***
+
+## Configurable
+
 ### `npc.jcms_dmgMult`
 > Mutliplier for damage done by this NPC. Useful if the default is too high/low  
 > Used to increase zombie damage 4-5x, and decrease worker / vortigaunt damage.  
@@ -54,14 +58,6 @@ This page contains a list of variables / functions that can be used **_on NPC en
 ### `npc.jcms_noSweeperShields`
 > Set to true to prevent this NPC from receiving shields from _any_ source.  
 > Used on Alyx to prevent her from being made unstoppably tanky by vorts.
-
-###
-
-###
-
-***
-
-## Configurable
 
 ***
 
