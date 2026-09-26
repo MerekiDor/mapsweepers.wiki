@@ -1,9 +1,10 @@
 # Overview
 This page contains a list of variables / functions that can be used **_on NPC entities themselves_**. If you are looking for fields settable through their type definition see the [NPC Structure](https://github.com/MerekiDor/mapsweepers/wiki/NPC-Structure) page instead.
 
-**Example variable set-up**
-	postSpawn = function(npc)
-		npc.jcms_variableName = 1234
+**Example variable set-up**  
+
+	postSpawn = function(npc)  
+		npc.jcms_variableName = 1234  
 	end  
 (Most variables / functions can be used/changed after spawning, though you'll usually be setting them on spawn)
 
@@ -28,11 +29,15 @@ This page contains a list of variables / functions that can be used **_on NPC en
 ### `npc.jcms_DontCollideWithNPCs`
 > Set to true and call `npc:SetCustomCollisionCheck(true)` to make this NPC not collide with other NPCs (without affecting its collisions with non-NPCs).  
 > You may want to use this sparingly, as it makes collision checks with this entity more expensive.  
-> Example usage:  
->	npc.jcms_DontCollideWithNPCs = true  
->	npc:SetCustomCollisionCheck(true)  
 > **IMPORTANT:** _Do not_ change `npc.jcms_DontCollideWithNPCs` after calling `npc:SetCustomCollisionCheck(true)`
 > Used for Zombie Crawlers, Headcrabs, Antlion Wasters, and teslas/shieldchargers/jumppads  
+
+**Example usage:**  
+
+	npc.jcms_DontCollideWithNPCs = true  
+	npc:SetCustomCollisionCheck(true)  
+
+
 
 ### `npc.jcms_ignoreStraggling`
 > Set to true to stop the director from relocating us if we're too far away.  
@@ -68,15 +73,19 @@ NWVars are not normal variables and need to be set by passing their name into a 
 ### `npc:SetNWString("jcms_boss", "boss_name")`
 > Give the enemy a health-bar and name on the HUD (pair with health-fraction for proper functionality)  
 > The name is determined by the name given to them in the bestiary. Make sure `"boss_name"` is the name of your npc type  
-> Example Usage:  
->	npc:SetNWString("jcms_boss", "antlion_guard")  
+
+**Example Usage:**  
+
+	npc:SetNWString("jcms_boss", "antlion_guard")  
 
 ### `npc:SetNWFloat("HealthFraction", healthFraction)`
 > (For npcs with jcms_boss set) set the fraction of the health-bar remaining.  
-> Example Usage:  
->	takeDamage = function(npc, dmg)  
->		npc:SetNWFloat("HealthFraction", npc:Health() / npc:GetMaxHealth())  
->	end  
+
+**Example Usage:**  
+
+	takeDamage = function(npc, dmg)  
+		npc:SetNWFloat("HealthFraction", npc:Health() / npc:GetMaxHealth())  
+	end  
 
 
 ***
@@ -92,14 +101,16 @@ NWVars are not normal variables and need to be set by passing their name into a 
 > Used by combine elites, suppressors, and enforcer helicopters.
 
 ### `jcms.npc_SetupDecayingShield(npc, shieldAmount, decayRate, colour)`
-> Gives NPCs a shield that reduces by decayRate every second (and can be damaged to decay faster). Can be used in tandem with npc_SetupSweeperShields (will decay to the maxShield set by that function, new colour will override old colour).  
-> Applied by vortigaunts, and to flashpoint bosses.
-> Design note: If you're making an NPC that buffs NPCs, this function's usually a better choice than permanent shields. Perma shields tend to get applied off-screen, and be less impactful (so they just generally make the entire faction a little bit tankier), whereas decay shields function like a soft short-term invulnerability.
+> Gives NPCs a shield that reduces by decayRate every second (and can be damaged to decay faster).  
+> Can be used in tandem with npc_SetupSweeperShields (will decay to the maxShield set by that function, new colour will override old colour).  
+> Applied by vortigaunts, and to flashpoint bosses.  
+>  
+> **Design note:** If you're making an NPC that buffs NPCs, this function's usually a better choice than permanent shields. Perma shields tend to get applied off-screen, and be less impactful (so they just generally make the entire faction a little bit tankier), whereas decay shields function like a soft short-term invulnerability.
 
 ### `jcms.npc_AddBulletShield(npc, shieldCount)`
 > Give NPCs a yellow bubble shield that absorbs exactly 1 hit (regardless of damage dealt). Capped at 5.  
 > Used by CyberGuards to buff antlions.
 
-### `jcms.npc_UpdateRelations(ent)` **Internal**
+### `jcms.npc_UpdateRelations(ent)` **(Internal)**
 > Make the NPC update its relationships with every entity on the map based on its MapSweepers team.
 > This is mostly used internally, so you usually shouldn't be touching it, but if you change your NPC's team after spawning (might not work 100% correctly as this isn't accounted for) you'll need to call this.
