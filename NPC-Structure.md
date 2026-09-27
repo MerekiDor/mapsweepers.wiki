@@ -38,6 +38,7 @@ Unless specified otherwise, all fields are optional
 
 ### `swarmWeight` **(Required)**
 > How common this enemy is relative to other enemies  
+> **Do not set this to 0, or math.huge**. Doing so will break the weighting algorithm and cause director errors. If you want to prevent an npc from spawning naturally, use the `check(npc)` function field instead
 
 ### `class` **(Required)**
 > The npc class to spawn 
